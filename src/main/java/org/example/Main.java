@@ -6,11 +6,30 @@ public class Main {
 
   public static void main(String[] args) {
 
-    Book book1 = new Book("BLEACH", "久保帯人", 1);
-    Book book2 = new Book("ゾンビパウダー", "久保帯人", 2);
-    Book book3 = new Book("ワンピース", "尾田栄一郎", 3);
+    Library library = new Library();
 
-    List<Book> bookList = List.of(book1, book2, book3);
+    library.addBook(new Book("BLEACH", "久保帯人", 1));
+    library.addBook(new Book("ゾンビパウダー", "久保帯人", 2));
+    library.addBook(new Book("ワンピース", "尾田栄一郎", 3));
+
+    //タイトル検索
+    System.out.println("タイトル検索：BLEACH");
+    List<Book> titleResults = library.searchByTitle("BLEACH");
+    for (Book book : titleResults) {
+      System.out.println(book);
+    }
+
+    System.out.println("著者検索：久保帯人");
+    List<Book> authorResults = library.searchByAuthor("久保帯人");
+    for (Book book : authorResults) {
+      System.out.println(book);
+    }
+
+    System.out.println("番号検索：3");
+    List<Book> numberResults = library.searchByNumber(3);
+    for (Book book : numberResults) {
+      System.out.println(book);
+    }
   }
 }
 
